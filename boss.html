@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Abay Chala | Software Engineering</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b1020;
+            color: #eef3ff;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        /* NAVIGATION */
+        header {
+            background: #111a2e;
+            border-bottom: 1px solid #26334d;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #6ee7b7;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: #a7b4ce;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #6ee7b7;
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            color: white;
+            border: 1px solid #35435c;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        /* HOME */
+        .home {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            padding: 60px 0;
+        }
+
+        .home-content {
+            max-width: 600px;
+        }
+
+        .home h1 {
+            font-size: 50px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .home h1 span {
+            color: #6ee7b7;
+        }
+
+        .home p {
+            color: #a7b4ce;
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #6ee7b7;
+            color: #071a20;
+            padding: 12px 22px;
+            border-radius: 10px;
+            font-weight: bold;
+            margin-right: 10px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            background: #45dba1;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #eef3ff;
+            border: 1px solid #35435c;
+        }
+
+        /* PROFILE PHOTO */
+        .profile-card {
+            background: #111a2e;
+            border: 1px solid #26334d;
+            border-radius: 25px;
+            padding: 30px;
+            text-align: center;
+            min-width: 280px;
+        }
+
+        .profile-photo {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #6ee7b7;
+            margin-bottom: 20px;
+        }
+
+        .profile-card h2 {
+            margin-bottom: 8px;
+        }
+
+        .profile-card p {
+            color: #a7b4ce;
+        }
+
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 35px;
+            margin-bottom: 15px;
+            color: #6ee7b7;
+        }
+
+        .section-description {
+            color: #a7b4ce;
+            margin-bottom: 35px;
+        }
+
+
+        .about-box {
+            background: #111a2e;
+            border: 1px solid #26334d;
+            padding: 30px;
+            border-radius: 20px;
+        }
+
+        .about-box p {
+            color: #a7b4ce;
+            font-size: 17px;
+        }
+
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .skill {
+            background: #172238;
+            border: 1px solid #35435c;
+            padding: 12px 20px;
+            border-radius: 10px;
+            color: #6ee7b7;
+            font-weight: bold;
+        }
+
+
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .project-card {
+            background: #111a2e;
+            border: 1px solid #26334d;
+            border-radius: 20px;
+            padding: 25px;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: #6ee7b7;
+        }
+
+        .project-card h3 {
+            color: #6ee7b7;
+            margin-bottom: 12px;
+        }
+
+        .project-card p {
+            color: #a7b4ce;
+            margin-bottom: 15px;
+        }
+
+        .project-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+
+        .contact-box {
+            background: #111a2e;
+            border: 1px solid #26334d;
+            padding: 30px;
+            border-radius: 20px;
+        }
+
+        .contact-box p {
+            margin-bottom: 15px;
+            color: #a7b4ce;
+        }
+
+        .contact-box a {
+            color: #6ee7b7;
+        }
+
+        /* IDEAS */
+        .ideas {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .idea-card {
+            background: #111a2e;
+            border: 1px solid #26334d;
+            border-radius: 20px;
+            padding: 25px;
+            transition: 0.3s;
+        }
+
+        .idea-card:hover {
+            transform: translateY(-5px);
+            border-color: #6ee7b7;
+        }
+
+        .idea-number {
+            display: inline-block;
+            color: #071a20;
+            background: #6ee7b7;
+            font-weight: bold;
+            border-radius: 8px;
+            padding: 4px 12px;
+            margin-bottom: 15px;
+        }
+
+        .idea-card h3 {
+            color: #eef3ff;
+            margin-bottom: 10px;
+        }
+
+        .idea-card p {
+            color: #a7b4ce;
+        }
+
+        /* SOCIAL LINKS */
+        .social-title {
+            color: #eef3ff;
+            font-weight: bold;
+            margin: 25px 0 15px;
+        }
+
+        .socials {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .contact-box .social-link {
+            display: inline-block;
+            background: #172238;
+            border: 1px solid #35435c;
+            color: #6ee7b7;
+            padding: 12px 22px;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .contact-box .social-link:hover {
+            transform: translateY(-3px);
+            border-color: #6ee7b7;
+        }
+
+
+        footer {
+            background: #111a2e;
+            text-align: center;
+            padding: 25px;
+            color: #a7b4ce;
+            border-top: 1px solid #26334d;
+        }
+
+
+        #topButton {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            display: none;
+            background: #6ee7b7;
+            color: #071a20;
+            border: none;
+            padding: 12px 17px;
+            border-radius: 10px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+
+        @media (max-width: 750px) {
+            .home {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .home h1 {
+                font-size: 38px;
+            }
+
+            .profile-card {
+                width: 100%;
+                max-width: 350px;
+            }
+
+            .projects {
+                grid-template-columns: 1fr;
+            }
+
+            .ideas {
+                grid-template-columns: 1fr;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: #111a2e;
+                padding: 20px;
+                flex-direction: column;
+            }
+
+            nav.show {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container navbar">
+
+            <a href="#home" class="logo">Abay.</a>
+
+            <button class="menu-btn" id="menuBtn">
+                ☰
+            </button>
+
+            <nav id="navMenu">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#ideas">Ideas</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- HOME -->
+    <section class="container home" id="home">
+
+        <div class="home-content">
+
+            <h1>
+                Hello, I'm<br>
+                <span>Abay Chala Damise</span>
+            </h1>
+
+            <p>
+                About Me
+
+Hello! My name is Abay, and I am a university student passionate about technology, programming, and software development.
+
+I enjoy learning new technologies, solving problems, and developing my programming skills. I am interested in creating useful and user-friendly applications that solve real-world problems.
+
+I am a hardworking, motivated, and curious learner who believes in continuous improvement. I always strive to expand my knowledge, gain practical experience, and improve my technical skills.
+
+My goal is to become a skilled software developer and contribute to innovative projects that make a positive impact on society.
+
+Thank you for visiting my portfolio!
+            </p>
+
+            <a href="#projects" class="btn">
+                View My Projects
+            </a>
+
+            <a href="#contact" class="btn btn-secondary">
+                Contact Me
+            </a>
+
+        </div>
+
+        <!-- YOUR PHOTO -->
+        <div class="profile-card">
+
+            <img
+                src="image/abay.jpg"
+                alt="Abay Chala profile photo"
+                class="profile-photo"
+            >
+
+            <h2>Abay Chala</h2>
+
+            <p>Software Engineering Student</p>
+
+        </div>
+
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="container">
+
+            <h2 class="section-title">About Me</h2>
+
+            <p class="section-description">
+                Get to know me and my interests.
+            </p>
+
+            <div class="about-box">
+
+                <p>
+                    My name is Abay Chala.
+                    I am studying Software Engineering.
+                    I am interested in software development,
+                    web design, database systems, and problem solving.
+                    My goal is to become a skilled software developer
+                    and create applications that solve real problems.
+                </p>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+        <div class="container">
+
+            <h2 class="section-title">My Skills</h2>
+
+            <p class="section-description">
+                Technologies and programming languages
+                I am learning.
+            </p>
+
+            <div class="skills">
+
+                <span class="skill">HTML</span>
+                <span class="skill">CSS</span>
+                <span class="skill">JavaScript</span>
+                <span class="skill">Java</span>
+                <span class="skill">PHP</span>
+                <span class="skill">MySQL</span>
+                <span class="skill">Problem Solving</span>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+        <div class="container">
+
+            <h2 class="section-title">My Projects</h2>
+
+            <p class="section-description">
+                Some projects I have worked on or am practicing.
+            </p>
+
+            <div class="projects">
+
+                <div class="project-card">
+
+                    <div class="project-icon">🌱</div>
+
+                    <h3>Local Farmers Market Hub</h3>
+
+                    <p>
+                        A web application concept that helps
+                        farmers display their products and
+                        connect with customers.
+                    </p>
+
+                    <span class="skill">HTML</span>
+                    <span class="skill">CSS</span>
+                    <span class="skill">PHP</span>
+                    <span class="skill">MySQL</span>
+
+                </div>
+
+                <div class="project-card">
+
+                    <div class="project-icon">🎓</div>
+
+                    <h3>Student Registration System</h3>
+
+                    <p>
+                        A system for registering students,
+                        entering student information,
+                        and managing records.
+                    </p>
+
+                    <span class="skill">Java</span>
+                    <span class="skill">GUI</span>
+                    <span class="skill">Database</span>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- IMPORTANT IDEAS -->
+    <section id="ideas">
+        <div class="container">
+
+            <h2 class="section-title">Important Ideas</h2>
+
+            <p class="section-description">
+                The ideas that guide how I learn and what I want to build.
+            </p>
+
+            <div class="ideas">
+
+                <div class="idea-card">
+                    <span class="idea-number">Idea 1</span>
+                    <h3>Technology should solve real problems</h3>
+                    <p>
+                        I want to build applications that make
+                        everyday life easier, like helping local
+                        farmers reach customers online.
+                    </p>
+                </div>
+
+                <div class="idea-card">
+                    <span class="idea-number">Idea 2</span>
+                    <h3>Keep learning every day</h3>
+                    <p>
+                        Programming changes quickly. I improve by
+                        practicing regularly, building small projects,
+                        and learning from mistakes.
+                    </p>
+                </div>
+
+                <div class="idea-card">
+                    <span class="idea-number">Idea 3</span>
+                    <h3>Make software simple to use</h3>
+                    <p>
+                        A good application is clean, fast, and easy
+                        to understand, so anyone can use it without
+                        training.
+                    </p>
+                </div>
+
+                <div class="idea-card">
+                    <span class="idea-number">Idea 4</span>
+                    <h3>Build with and for the community</h3>
+                    <p>
+                        I want my skills to support students,
+                        small businesses, and communities in Ethiopia
+                        through useful digital tools.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <div class="container">
+
+            <h2 class="section-title">Contact Me</h2>
+
+            <p class="section-description">
+                Feel free to contact me for collaboration
+                or software development ideas.
+            </p>
+
+            <div class="contact-box">
+
+                <p>
+                    Email:
+                    <a href="mailto:abaychala41@gmail.com">
+                        abaychala41@gmail.com
+                    </a>
+                </p>
+
+                <p>
+                    GitHub:
+                    <a href="https://github.com/abaychala@123"
+                       target="_blank"
+                       rel="noopener">
+                        My GitHub Profile
+                    </a>
+                </p>
+
+                <p>
+                    Location: Ethiopia
+                </p>
+
+                <div class="social-title">Find me on social media</div>
+
+                <div class="socials">
+
+                    <!-- Replace YOUR_USERNAME in each link with your real username -->
+                    <a class="social-link"
+                       href="https://t.me/@Abaychala"
+                       target="_blank"
+                       rel="noopener">
+                        Telegram
+                    </a>
+
+                    <a class="social-link"
+                       href="https://www.instagram.com/abay_chala"
+                       target="_blank"
+                       rel="noopener">
+                        Instagram
+                    </a>
+
+                    <a class="social-link"
+                       href="https://www.facebook.com/abay chala"
+                       target="_blank"
+                       rel="noopener">
+                        Facebook
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>
+            &copy; <span id="year"></span>
+            Abay Chala | Software Engineering
+        </p>
+    </footer>
+
+    <!-- BACK TO TOP BUTTON -->
+    <button id="topButton">↑</button>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        // Mobile navigation menu
+        const menuBtn = document.getElementById("menuBtn");
+        const navMenu = document.getElementById("navMenu");
+
+        menuBtn.addEventListener("click", function () {
+            navMenu.classList.toggle("show");
+        });
+
+        // Close menu after clicking a link
+        const navLinks = navMenu.querySelectorAll("a");
+
+        navLinks.forEach(function (link) {
+            link.addEventListener("click", function () {
+                navMenu.classList.remove("show");
+            });
+        });
+
+        // Display current year
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+        // Back to top button
+        const topButton = document.getElementById("topButton");
+
+        window.addEventListener("scroll", function () {
+
+            if (window.scrollY > 300) {
+                topButton.style.display = "block";
+            } else {
+                topButton.style.display = "none";
+            }
+
+        });
+
+        topButton.addEventListener("click", function () {
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>
